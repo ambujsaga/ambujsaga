@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <title>Loading Thejaya | Ambuj Saga x ree</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .loader-container {
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .creator-title {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .creator-title span {
+            color: #06b6d4;
+            font-weight: 800;
+        }
+
+        /* SVG Circular Progress */
+        .svg-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring__circle-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-ring__circle {
+            stroke: #06b6d4;
+            stroke-dasharray: 377; /* 2 * PI * r (approx 2 * 3.14 * 60) */
+            stroke-dashoffset: 377;
+            transition: stroke-dashoffset 0.2s linear;
+        }
+
+        .percentage {
+            position: absolute;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #06b6d4;
+            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+        }
+
+        .content-box h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .highlight-brand {
+            color: #3b82f6;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        /* Bottom Logo Section */
+        .logo-section {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px dashed #06b6d4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: rgba(6, 182, 212, 0.05);
+            padding: 5px;
+        }
+
+        .logo-placeholder img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            /* Apna logo lagane ke liye niche wale src ko change karein */
+        }
+
+        .logo-text {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Simple pulse animation for the whole container */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.2); }
+            70% { box-shadow: 0 0 0 20px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+        
+        .logo-placeholder {
+            animation: pulse 2s infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="loader-container">
+        <div class="creator-title">
+            Curated by <span>Ambuj Saga</span>
+        </div>
+
+        <div class="svg-container">
+            <svg class="progress-ring" width="150" height="150">
+                <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="60" cx="75" cy="75"/>
+                <circle class="progress-ring__circle" id="circleProgress" stroke-width="8" fill="transparent" r="60" cx="75" cy="75"/>
+            </svg>
+            <div class="percentage" id="percentageText">0%</div>
+        </div>
+
+        <div class="content-box">
+            <h1>Welcome to Thejaya 🚀</h1>
+            <p>
+                Get ready to enter the ultimate Social Cosmos! <strong>Thejaya</strong> is not just an app; it's a revolution in digital expression. 
+                Share your deepest motivational quotes, spark global conversations with your daily status updates, and build a powerful community of visionaries. 
+                Proudly powered by <span class="highlight-brand">ree</span>, we are redefining the way you connect, inspire, and elevate online. 
+                Hold tight, your next-gen experience is almost ready...
+            </p>
+        </div>
+
+        <div class="logo-section">
+            <div class="logo-placeholder">
+                <img src="https://via.placeholder.com/120x120/0f172a/06b6d4?text=Your+Logo" alt="Brand Logo" id="brandLogo">
+            </div>
+            <div class="logo-text">A <strong>ree</strong> Initiative</div>
+        </div>
+    </div>
+
+    <script>
+        // Total loading time in milliseconds (20 seconds)
+        const totalTime = 20000; 
+        const redirectURL = "https://thejaya.vercel.app";
+        
+        const circle = document.getElementById('circleProgress');
+        const percentageText = document.getElementById('percentageText');
+        
+        // Calculate the circumference of the circle
+        const radius = circle.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+        
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
+
+        let startTime = null;
+
+        function animateLoading(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            
+            // Calculate progress between 0 and 1
+            const progress = Math.min(elapsed / totalTime, 1);
+            
+            // Update percentage text
+            const percentage = Math.floor(progress * 100);
+            percentageText.innerText = `${percentage}%`;
+            
+            // Update SVG circle stroke
+            const offset = circumference - (progress * circumference);
+            circle.style.strokeDashoffset = offset;
+
+            // Continue animation or redirect
+            if (progress < 1) {
+                requestAnimationFrame(animateLoading);
+            } else {
+                // Change text to loading complete just before redirecting
+                percentageText.innerText = "100%";
+                setTimeout(() => {
+                    window.location.href = redirectURL;
+                }, 500); // Small 0.5s delay after reaching 100% for smooth transition
+            }
+        }
+
+        // Start the animation
+        requestAnimationFrame(animateLoading);
+    </script>
+</body>
+</html>
