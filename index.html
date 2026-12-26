@@ -1,237 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=1200">
-    <title>Thejaya | Ambuj Saga x ree</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #ffffff;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            text-align: center;
-        }
-
-        .loader-container {
-            max-width: 800px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-
-        .creator-title {
-            font-size: 1.2rem;
-            color: #94a3b8;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .creator-title span {
-            color: #06b6d4;
-            font-weight: 800;
-        }
-
-        /* SVG Circular Progress */
-        .svg-container {
-            position: relative;
-            width: 150px;
-            height: 150px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .progress-ring {
-            transform: rotate(-90deg);
-        }
-
-        .progress-ring__circle-bg {
-            stroke: rgba(255, 255, 255, 0.1);
-        }
-
-        .progress-ring__circle {
-            stroke: #06b6d4;
-            stroke-dasharray: 377; /* 2 * PI * r (approx 2 * 3.14 * 60) */
-            stroke-dashoffset: 377;
-            transition: stroke-dashoffset 0.2s linear;
-        }
-
-        .percentage {
-            position: absolute;
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #06b6d4;
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-        }
-
-        .content-box h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            background: linear-gradient(to right, #06b6d4, #3b82f6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .content-box p {
-            font-size: 1.1rem;
-            color: #cbd5e1;
-            line-height: 1.8;
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
-        .highlight-brand {
-            color: #3b82f6;
-            font-weight: 800;
-            font-size: 1.2rem;
-        }
-
-        /* Bottom Logo Section */
-        .logo-section {
-            margin-top: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo-placeholder {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            border: 2px dashed #06b6d4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            background: rgba(6, 182, 212, 0.05);
-            padding: 5px;
-        }
-
-        .logo-placeholder img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            /* Apna logo lagane ke liye niche wale src ko change karein */
-        }
-
-        .logo-text {
-            font-size: 0.9rem;
-            color: #64748b;
-        }
-
-        /* Simple pulse animation for the whole container */
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.2); }
-            70% { box-shadow: 0 0 0 20px rgba(6, 182, 212, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
-        }
-        
-        .logo-placeholder {
-            animation: pulse 2s infinite;
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ambuj Saga (ambujsaga) — Web Developer &amp; Founder of ree</title>
+<meta name="description" content="Official website of Ambuj Saga (ambujsaga), web developer, software and AI project builder, and founder of ree.">
+<meta name="author" content="Ambuj Saga">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Ambuj Saga">
+<meta property="og:title" content="Ambuj Saga (ambujsaga) — Web Developer &amp; Founder of ree">
+<meta property="og:description" content="Official website of Ambuj Saga (ambujsaga), web developer, software and AI project builder, and founder of ree.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@ambujsaga">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ambuj Saga", "alternateName": ["ambujsaga", "AmbujSaga"], "jobTitle": "Web Developer", "description": "Web developer, software and AI project builder, and founder of ree.", "worksFor": {"@type": "Organization", "name": "ree", "url": "https://reeworld.vercel.app"}, "sameAs": ["https://www.linkedin.com/in/ambuj-saga-7129992bb", "https://x.com/ambujsaga", "https://www.instagram.com/abjsaga/"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f7f8fa;--ink:#171a21;--mute:#596070;--accent:#2746c7}
+@media (prefers-color-scheme:dark){:root{--bg:#101114;--ink:#eef0f4;--mute:#a4aab8;--accent:#8ea2ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 8vw;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+h2{font-size:clamp(3rem,12vw,8rem);line-height:1;letter-spacing:-.03em}
+.word{height:1.6em;font-size:clamp(5rem,28vw,15rem);font-weight:800;color:var(--accent);line-height:1.5;white-space:nowrap}
+#word::after{content:"";display:inline-block;width:.05em;height:.8em;margin-left:.06em;background:currentColor;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#lang,p{color:var(--mute);font-size:1.1rem}
+p{margin-top:2rem}
+a{display:inline-block;margin-top:2rem;align-self:flex-start;padding:.75rem 1.5rem;border-radius:.4rem;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){#word::after{display:none}}
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+.badge{position:relative;animation:shake 1.6s ease-in-out infinite}
+@keyframes shake{0%,45%,100%{rotate:0deg}8%,24%{rotate:-14deg}16%,32%{rotate:14deg}}
+@media (prefers-reduced-motion:reduce){.badge{animation:none}}
+body{font-family:Figtree,system-ui,sans-serif}
+h1,h2,h3,.word{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+</style>
 </head>
 <body>
-
-    <div class="loader-container">
-        <div class="creator-title">
-            Curated by <span>Ambuj Saga</span>
-        </div>
-
-        <div class="svg-container">
-            <svg class="progress-ring" width="150" height="150">
-                <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="60" cx="75" cy="75"/>
-                <circle class="progress-ring__circle" id="circleProgress" stroke-width="8" fill="transparent" r="60" cx="75" cy="75"/>
-            </svg>
-            <div class="percentage" id="percentageText">0%</div>
-        </div>
-
-        <div class="content-box">
-            <h1>Welcome to Thejaya 🚀</h1>
-            <p>
-                Get ready to enter the ultimate Social Cosmos! <strong>Thejaya</strong> is not just an app; it's a revolution in digital expression. 
-                Share your deepest motivational quotes, spark global conversations with your daily status updates, and build a powerful community of visionaries. 
-                Proudly powered by <span class="highlight-brand">ree</span>, we are redefining the way you connect, inspire, and elevate online. 
-                Hold tight, your next-gen experience is almost ready...
-            </p>
-        </div>
-
-        <div class="logo-section">
-            <div class="logo-placeholder">
-                <img src="https://i.ibb.co/Kxdbgc6D/Dofoto-20260430-133314752.png" alt="ree" id="brandLogo">
-            </div>
-            <div class="logo-text">A <strong>ree</strong> Initiative</div>
-        </div>
-    </div>
-
-    <script>
-        // Total loading time in milliseconds (20 seconds)
-        const totalTime = 20000; 
-        const redirectURL = "https://thejaya.vercel.app";
-        
-        const circle = document.getElementById('circleProgress');
-        const percentageText = document.getElementById('percentageText');
-        
-        // Calculate the circumference of the circle
-        const radius = circle.r.baseVal.value;
-        const circumference = 2 * Math.PI * radius;
-        
-        circle.style.strokeDasharray = `${circumference} ${circumference}`;
-        circle.style.strokeDashoffset = circumference;
-
-        let startTime = null;
-
-        function animateLoading(timestamp) {
-            if (!startTime) startTime = timestamp;
-            const elapsed = timestamp - startTime;
-            
-            // Calculate progress between 0 and 1
-            const progress = Math.min(elapsed / totalTime, 1);
-            
-            // Update percentage text
-            const percentage = Math.floor(progress * 100);
-            percentageText.innerText = `${percentage}%`;
-            
-            // Update SVG circle stroke
-            const offset = circumference - (progress * circumference);
-            circle.style.strokeDashoffset = offset;
-
-            // Continue animation or redirect
-            if (progress < 1) {
-                requestAnimationFrame(animateLoading);
-            } else {
-                // Change text to loading complete just before redirecting
-                percentageText.innerText = "100%";
-                setTimeout(() => {
-                    window.location.href = redirectURL;
-                }, 500); // Small 0.5s delay after reaching 100% for smooth transition
-            }
-        }
-
-        // Start the animation
-        requestAnimationFrame(animateLoading);
-    </script>
+<h1 style="font-family:Figtree,system-ui,sans-serif;letter-spacing:normal;line-height:1.65;font-size:clamp(1.1rem,4.5vw,1.75rem);font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:.6rem"><a class="badge" href="about.html" aria-label="About me" title="About me" style="margin:0;padding:0;width:2rem;height:2rem;border-radius:50%;display:inline-grid;place-items:center;align-self:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></a> <span>Ambuj <span style="color:var(--accent)">Saga</span></span></h1>
+<h2 aria-label="Founder of ree">Founder of</h2>
+<div class="word" aria-hidden="true"><span id="word" dir="auto">ree</span></div>
+<div id="lang">English</div>
+<script>
+const words=[["ree","English"],["री","Hindi"],["রী","Bengali"],["ரீ","Tamil"],["రీ","Telugu"],["રી","Gujarati"],["ਰੀ","Punjabi"],["ರೀ","Kannada"],["ری","Urdu"],["ري","Arabic"],["Ри","Russian"],["Ρι","Greek"],["リー","Japanese"],["리","Korean"],["รี","Thai"]];
+const w=document.getElementById("word"),l=document.getElementById("lang");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+  let bag=[],last=words[0];
+  const next=()=>{
+    if(!bag.length){
+      bag=[...words];
+      for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+      if(bag[bag.length-1]===last)bag.unshift(bag.pop());
+    }
+    return last=bag.pop();
+  };
+  for(;;){
+    const [text,name]=next(),c=Array.from(text);
+    l.textContent=name;
+    if(still){w.textContent=text;await wait(2500);continue}
+    for(let n=1;n<=c.length;n++){w.textContent=c.slice(0,n).join("");await wait(220)}
+    await wait(1300);
+    for(let n=c.length-1;n>=0;n--){w.textContent=c.slice(0,n).join("");await wait(110)}
+    await wait(250);
+  }
+})();
+</script>
+<script>
+["contextmenu","gesturestart","gesturechange","dblclick","dragstart","selectstart"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault()});
+</script>
 </body>
 </html>
